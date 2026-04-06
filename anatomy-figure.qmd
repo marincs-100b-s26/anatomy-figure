@@ -1,0 +1,98 @@
+---
+title: "anatomy-figure"
+format: html
+editor: visual
+---
+
+Follow along as we create a version of this figure.
+
+![](images/lpi-distribution-2024.png)
+
+## Setup
+
+-   Load tidyverse
+
+-   Import the data from a csv file
+
+-   `glimpse` the data
+
+```{r}
+
+```
+
+## Visualize the data
+
+Begin with a stacked bar chart.
+
+```{r}
+
+```
+
+The numbers are right, but they're in the wrong order. Trend is shown *alphabetically*, but we want to go Decreasing-Stable-Increasing. Similarly, we want taxon to go (bottom to top) Reptiles-Fishes-Birds-Mammals.
+
+In R, ordered categories are represented by ***factors***.
+
+```{r}
+
+```
+
+That's closer! Now, let's change the fills to match the original. The colors used in the original figure are described by the *hex codes* #CCB090, #999999, and #A2B8A5. These six-digit codes, starting with #, describe colors universally (in R and elsewhere). *Fill* is a *scale*, so we'll use `scale_fill_manual` to customize it.
+
+```{r}
+
+```
+
+We're almost done. Let's style our plot by:
+
+-   Displaying the fraction as percentages,
+
+-   Removing the gray background, the axis titles, and the legend title
+
+-   Moving the legend to the top
+
+```{r}
+
+```
+
+## Questions
+
+### Q1
+
+In the code chunk below, what is a **function name**, what is a **parameter name**, and what is an **argument**? Only two of the three categories are present. Copy-paste the examples into the table below, leaving the missing one blank.
+
+``` r
+trend_fills <- c("#CCB090", "#999999", "#A2B8A5")
+```
+
+| Function name | Parameter name | Argument |
+|---------------|----------------|----------|
+|               |                |          |
+
+### Q2
+
+In the code chunk below, what is a **function name**, what is a **parameter name**, and what is an **argument**? There are more than one example of each category. Copy-paste the examples into the table below.
+
+``` r
+scale_fill_manual(values = trend_fills,
+                  guide = guide_legend(reverse = TRUE))
+```
+
+| Function name | Parameter name | Argument |
+|---------------|----------------|----------|
+|               |                |          |
+|               |                |          |
+|               |                |          |
+|               |                |          |
+
+## Submission instructions
+
+This completes the in-class activity! Follow these instructions to submit to Gradescope.
+
+1.  **Render this Quarto document.** Verify that it renders without errors and that your changes are reflected in the output HTML file. The code chunk at the end of this document will create a file called "anatomy-figure.zip" containing all your work.
+2.  **Download anatomy-figure.zip to your computer.**
+3.  **Navigate to the Gradescope assignment**. There's a link in the Canvas assignment.
+4.  **Click** [**Submit Assignment**]{.underline}**, then drag and drop your zip file** (or click to browse for it).
+
+```{r}
+ottr::export('.', export_path = "anatomy-figure.zip", display_link = FALSE)
+```
